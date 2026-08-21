@@ -4,9 +4,7 @@ import { loadStripe } from "@stripe/stripe-js";
 import { db, collection, doc } from "../firebase.js";
 
 // Get Stripe public key from environment variables
-const STRIPE_PUBLIC_KEY =
-  process.env.REACT_APP_STRIPE_PUBLIC_KEY ||
-  "pk_test_51PFnMI01foXv66KIhbVeWG24hWrFBnmaiIVcJkEp93TFWYqngYdLp84GGxdeEAbDEHIJwd69vGz4Lhys2K2mcftV00EVE4CCOc";
+const STRIPE_PUBLIC_KEY = import.meta.env.REACT_APP_STRIPE_PUBLIC_KEY;
 
 // Test Stripe loading
 const testStripeLoading = async () => {

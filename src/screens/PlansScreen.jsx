@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+
 import "./PlansScreen.css";
 import { 
   db, 
@@ -14,8 +15,7 @@ import { selectUser } from "../features/userSlice";
 import { useSelector } from "react-redux";
 import { loadStripe } from "@stripe/stripe-js";
 
-const STRIPE_PUBLIC_KEY = process.env.REACT_APP_STRIPE_PUBLIC_KEY || 
-  "pk_test_51PFnMI01foXv66KIhbVeWG24hWrFBnmaiIVcJkEp93TFWYqngYdLp84GGxdeEAbDEHIJwd69vGz4Lhys2K2mcftV00EVE4CCOc";
+const STRIPE_PUBLIC_KEY = import.meta.env.REACT_APP_STRIPE_PUBLIC_KEY;
 
 const PlansScreen = () => {
   const [products, setProducts] = useState([]);
@@ -79,6 +79,10 @@ const PlansScreen = () => {
 
   const loadCheckout = async (priceId) => {
     try {
+      if (!STRIPE_PUBLIC_KEY) {
+        throw new Error("Missing REACT_APP_STRIPE_PUBLIC_KEY");
+      }
+
       const checkoutSessionsRef = collection(
         doc(collection(db, "customers"), user.uid),
         "checkout_sessions"
